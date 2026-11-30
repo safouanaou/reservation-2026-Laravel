@@ -1,4 +1,4 @@
-import { Link, useForm } from "@inertiajs/react";
+import { Link, useForm, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 
@@ -13,8 +13,9 @@ export default function Show({artist}){
     });
 
 
-    // Le formulaire reste masqué tant que l'utilisateur n'a pas cliqué sur Edit.
-    const [isEditing, setIsEditing] = useState(false);
+    // Ouvre directement le formulaire si la navigation vient du bouton Edit de la liste.
+    const { url } = usePage();
+    const [isEditing, setIsEditing] = useState(() => new URLSearchParams(url.split('?')[1]).get('edit') === '1');
 
     // Empêche le rechargement classique du formulaire et envoie les modifications à Laravel par une requête PUT.
     const submit = (e) => {

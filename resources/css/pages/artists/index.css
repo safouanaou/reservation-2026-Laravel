@@ -15,7 +15,7 @@
     --bs-table-color: var(--text);
     --bs-table-striped-bg: #f5f5f5;
     --bs-table-hover-bg: #fff0ed;
-    min-width: 540px;
+    min-width: 660px;
     margin-bottom: 0;
     border-color: var(--border);
     font-size: 14px;
@@ -32,9 +32,9 @@
 }
 
 .artists-table .artist-id { width: 70px; text-align: center; }
-.artists-table .artist-actions { width: 120px; text-align: center; }
+.artists-table .artist-actions { width: 250px; text-align: center; }
 
-.artists-table .artist-view {
+.artists-table .artist-action {
     padding: 3px 10px;
     border: 1px solid #f3a196;
     border-radius: 2px;
@@ -43,7 +43,7 @@
     font-size: 12px;
 }
 
-.artists-table .artist-view:hover {
+.artists-table .artist-action:hover {
     border-color: #c44738;
     background: #fdedec;
     color: #a83a2d;
@@ -91,3 +91,13 @@
 .artist-form .form-control.is-invalid { border-color: #b02a37; }
 
 .artists-total { margin: 0; color: #767676; font-size: 12px; }
+
+.artists-feedback { border-radius: 2px; font-size: 14px; }
+.artists-table .artist-action { white-space: nowrap; }
+.artists-table .artist-action:disabled { opacity: .6; }
+
+@media (max-width: 575.98px) {
+    .artists-toolbar .btn { width: 100%; }
+    .artist-form { padding: 16px; }
+    .artists-table th, .artists-table td { padding: 10px 12px; }
+}

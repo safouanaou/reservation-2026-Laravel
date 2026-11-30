@@ -5,6 +5,7 @@
     --nav-active: #fa7969;
     --border: #e8e8e8;
     --text: #333;
+    position: relative;
     display: flex;
     min-height: 100vh;
     background: var(--page-bg);
@@ -78,4 +79,41 @@
     box-shadow: 0 2px 8px #00000004;
 }
 
-.dashboard a:focus-visible { outline: 2px solid #a33e32; outline-offset: 3px; }
+.dashboard a:focus-visible,
+.dashboard button:focus-visible,
+.dashboard [tabindex="0"]:focus-visible { outline: 2px solid #a33e32; outline-offset: 3px; }
+
+.dashboard-menu { display: none; }
+
+@media (max-width: 767.98px) {
+    .dashboard-sidebar {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        z-index: 10;
+    }
+    .dashboard-sidebar.is-open { display: block; }
+    .dashboard-brand { display: none; }
+    .dashboard-nav-item { flex-direction: row; min-height: 64px; }
+    .dashboard-header { padding: 12px 16px; gap: 10px; }
+    .dashboard-app-mark { display: none; }
+    .dashboard-menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        flex-shrink: 0;
+        color: var(--text);
+        font-size: 24px;
+    }
+    .dashboard-content { padding: 16px; }
+    .dashboard-panel { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard .btn, .dashboard .form-control { transition: none; }
+}
