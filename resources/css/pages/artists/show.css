@@ -1,0 +1,25 @@
+.artist-details { max-width: 760px; }
+.artist-back { display: inline-flex; align-items: center; gap: 8px; color: #b33e30; text-decoration: none; font-size: 13px; }
+.artist-back:hover { color: #863024; text-decoration: underline; }
+.artist-details-heading { margin: 24px 0; }
+.artist-details h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; overflow-wrap: anywhere; }
+.artist-details-heading p { margin: 0; color: #767676; font-size: 13px; }
+.artist-details h2 { font-size: 18px; margin-bottom: 20px; }
+
+.artist-info { margin: 0; padding: 4px 8px 20px; border: 1px solid var(--border); background: #fffaf9; }
+.artist-info dt { color: #767676; font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+.artist-info dd { margin: 0; overflow-wrap: anywhere; }
+
+.artist-details .form-label { font-size: 13px; }
+.artist-details .form-control { border-color: var(--border); }
+.artist-details .form-control:focus { border-color: #ff6b59; box-shadow: 0 0 0 3px #ff6b591a; }
+.artist-details .form-control.is-invalid { border-color: #b02a37; }
+.artist-details .btn, .artist-details .form-control { min-height: 38px; font-size: 14px; border-radius: 2px; }
+.artist-details .alert { border-radius: 2px; }
+
+.artist-details-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.artist-details .artist-save { background: #c44738; border-color: #c44738; color: white; }
+.artist-details .artist-save:hover, .artist-details .artist-save:active { background: #a83a2d; border-color: #a83a2d; color: white; }
+.artist-details .artist-save:disabled { background: #c44738; border-color: #c44738; color: white; }
+.artist-details .artist-delete { border-color: #f3a196; color: #b33e30; }
+.artist-details .artist-delete:hover { background: #fdedec; border-color: #c44738; color: #a83a2d; }

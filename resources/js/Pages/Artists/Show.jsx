@@ -1,90 +1,103 @@
-import { Link, useForm, usePage } from "@inertiajs/react";
-import { useState } from "react";
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { useState } from 'react';
+import DashboardLayout from '../../Layouts/DashboardLayout';
+import '../../../css/pages/artists/show.css';
 
-
-// Affiche un artiste et permet de modifier ses informations directement sur cette page.
-export default function Show({artist}){
-
-
-    // Préremplit le formulaire avec les informations reçues de Laravel et gère l'envoi ainsi que les erreurs.
-    const {data, setData, put, delete:remove, processing, errors, reset, setDefaults, clearErrors } = useForm({
+export default function Show({ artist }) {
+    const { data, setData, put, delete: remove, processing, errors, reset, setDefaults, clearErrors, recentlySuccessful } = useForm({
         firstname: artist.firstname,
         lastname: artist.lastname,
     });
 
-
-    // Ouvre directement le formulaire si la navigation vient du bouton Edit de la liste.
     const { url } = usePage();
     const [isEditing, setIsEditing] = useState(() => new URLSearchParams(url.split('?')[1]).get('edit') === '1');
 
-    // Empêche le rechargement classique du formulaire et envoie les modifications à Laravel par une requête PUT.
-    const submit = (e) => {
-        e.preventDefault();
-
+    const submit = (event) => {
+        event.preventDefault();
         put(`/artist/${artist.id}`, {
-            // Après la sauvegarde, actualise les valeurs utilisées par reset() et ferme le formulaire.
+            preserveScroll: true,
             onSuccess: () => {
                 setDefaults(data);
                 setIsEditing(false);
             },
         });
+    };
 
-    }
-
-    const deleteArtist = () => {   
-        const confirmed =  window.confirm('do you really want to delete this artist?');
-
-        if (confirmed) {
-            remove(`/artist/${artist.id}`)
+    const deleteArtist = () => {
+        if (window.confirm('Do you really want to delete this artist?')) {
+            remove(`/artist/${artist.id}`);
         }
-        else return;
+    };
 
-        
-    }
-
-    // Annule les modifications non enregistrées, efface les erreurs et quitte le mode édition.
     const cancel = () => {
         reset();
         clearErrors();
         setIsEditing(false);
-    }
-
+    };
 
     return (
-        <div>
-            <h1 key={artist.id}>{artist.firstname} {artist.lastname}</h1>
-            
-            {isEditing ? <form onSubmit={submit}>
-                <div>
-                    <label htmlFor="firstname">First Name</label>
-                    <input type="text"
-                    value={data.firstname}
-                    id="firstname"
-                    name="firstname"
-                    onChange={(e) => {setData('firstname', e.target.value)}}/>
-                    {errors.firstname && <p role="alert">{errors.firstname}</p>}
-                </div>    
+        <DashboardLayout>
+            <Head title={`${artist.firstname} ${artist.lastname} | Artists`} />
+            <div className="artist-details">
+                <Link className="artist-back" href="/artist">
+                    <i className="bi bi-arrow-left" aria-hidden="true" /> Back to artists
+                </Link>
 
-                <div>
-                    <label htmlFor="lastname">Last Name</label>
-                    <input type="text" 
-                    value={data.lastname}
-                    id="lastname"
-                    name="lastname"
-                    onChange={(e) => setData('lastname', e.target.value)}
-                    />
-                    {errors.lastname && <p role="alert">{errors.lastname}</p>}
+                <header className="artist-details-heading">
+                    <h1>{artist.firstname} {artist.lastname}</h1>
+                    <p>Artist #{artist.id}</p>
+                </header>
+
+                {recentlySuccessful && !isEditing && <div className="alert alert-success" role="status">Artist updated successfully.</div>}
+
+                {isEditing ? (
+                    <form onSubmit={submit} aria-busy={processing}>
+                        <h2>Edit artist</h2>
+                        <fieldset disabled={processing}>
+                            <div className="row g-3">
+                                <div className="col-sm-6">
+                                    <label className="form-label" htmlFor="firstname">First name</label>
+                                    <input
+                                        className={`form-control${errors.firstname ? ' is-invalid' : ''}`}
+                                        id="firstname" name="firstname" type="text" autoComplete="given-name"
+                                        value={data.firstname} required maxLength={60}
+                                        onChange={(event) => setData('firstname', event.target.value)}
+                                        aria-invalid={Boolean(errors.firstname)}
+                                        aria-describedby={errors.firstname ? 'firstname-error' : undefined}
+                                    />
+                                    {errors.firstname && <div className="invalid-feedback" id="firstname-error" role="alert">{errors.firstname}</div>}
+                                </div>
+                                <div className="col-sm-6">
+                                    <label className="form-label" htmlFor="lastname">Last name</label>
+                                    <input
+                                        className={`form-control${errors.lastname ? ' is-invalid' : ''}`}
+                                        id="lastname" name="lastname" type="text" autoComplete="family-name"
+                                        value={data.lastname} required maxLength={60}
+                                        onChange={(event) => setData('lastname', event.target.value)}
+                                        aria-invalid={Boolean(errors.lastname)}
+                                        aria-describedby={errors.lastname ? 'lastname-error' : undefined}
+                                    />
+                                    {errors.lastname && <div className="invalid-feedback" id="lastname-error" role="alert">{errors.lastname}</div>}
+                                </div>
+                            </div>
+                            <div className="d-flex flex-wrap gap-2 mt-4">
+                                <button className="btn artist-save" type="submit" disabled={processing}>{processing ? 'Saving…' : 'Save changes'}</button>
+                                <button className="btn btn-outline-secondary" type="button" onClick={cancel} disabled={processing}>Cancel</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                ) : (
+                    <dl className="row g-3 artist-info">
+                        <div className="col-sm-6"><dt>First name</dt><dd>{artist.firstname}</dd></div>
+                        <div className="col-sm-6"><dt>Last name</dt><dd>{artist.lastname}</dd></div>
+                    </dl>
+                )}
+
+                <div className="artist-details-actions">
+                    {!isEditing && <button className="btn artist-save" type="button" onClick={() => setIsEditing(true)} disabled={processing}>Edit artist</button>}
+                    <button className="btn artist-delete" type="button" onClick={deleteArtist} disabled={processing}>Delete artist</button>
                 </div>
-                
-                <button type="submit" disabled={processing}>Save</button>
-                <button type="button" onClick={cancel} disabled={processing}>Cancel</button> 
-                 
-            </form> : 
-            <button type="button" onClick={() => setIsEditing(true)}>Edit</button>
-            }
-
-
-            <button type="button" onClick={deleteArtist}>Delete</button>
-        </div>
-    )
+            </div>
+        </DashboardLayout>
+    );
 }
