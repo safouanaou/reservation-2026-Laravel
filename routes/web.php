@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\ArtistController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
+// Redirections par defaut vers la page principale des artistes
 Route::redirect('/', '/artist');
 Route::redirect('/react', '/artist');
 
+// Routes CRUD pour la gestion des artistes (lecture, création, modification, suppression)
 Route::get('/artist', [ArtistController::class, 'index'])
     ->name('artist.index');
 
@@ -20,3 +23,12 @@ Route::put('/artist/{id}', [ArtistController::class, 'update'])
 
 Route::delete('/artist/{id}', [ArtistController::class, 'destroy'])
     ->name('artist.destroy');
+
+// Routes d'inscription accessibles uniquement aux visiteurs non connectés
+Route::middleware('guest')->group(function () {
+    // Affiche le formulaire d'inscription
+    Route::get('/register', [RegisteredUserController::class, 'create'])
+        ->name('/register');
+    // Traite la soumission du formulaire et crée le compte utilisateur
+    Route::post('register', [RegisteredUserController::class, 'store']);
+});
