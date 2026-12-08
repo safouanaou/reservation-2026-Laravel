@@ -71,6 +71,52 @@
     font-size: 18px;
 }
 
+.dashboard-auth {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-auth-user {
+    color: #767676;
+    font-size: 13px;
+}
+
+.dashboard-auth .btn {
+    border-radius: 2px;
+    font-size: 13px;
+    padding: 5px 12px;
+}
+
+.dashboard-btn-primary {
+    background: #c44738;
+    border-color: #c44738;
+    color: #fff;
+}
+
+.dashboard-btn-primary:hover,
+.dashboard-btn-primary:active,
+.dashboard-btn-primary:focus-visible {
+    background: #a83a2d;
+    border-color: #a83a2d;
+    color: #fff;
+}
+
+.dashboard-btn-secondary {
+    border: 1px solid #f3a196;
+    background: #fff;
+    color: #b33e30;
+}
+
+.dashboard-btn-secondary:hover,
+.dashboard-btn-secondary:active,
+.dashboard-btn-secondary:focus-visible {
+    border-color: #c44738;
+    background: #fdedec;
+    color: #a83a2d;
+}
+
 .dashboard-content { padding: 24px; }
 .dashboard-panel {
     padding: 20px;
