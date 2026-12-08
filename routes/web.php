@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArtistController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,11 +25,24 @@ Route::put('/artist/{id}', [ArtistController::class, 'update'])
 Route::delete('/artist/{id}', [ArtistController::class, 'destroy'])
     ->name('artist.destroy');
 
-// Routes d'inscription accessibles uniquement aux visiteurs non connectés
+// Routes d'authentification accessibles uniquement aux visiteurs non connectés
 Route::middleware('guest')->group(function () {
     // Affiche le formulaire d'inscription
     Route::get('/register', [RegisteredUserController::class, 'create'])
-        ->name('/register');
+        ->name('register');
     // Traite la soumission du formulaire et crée le compte utilisateur
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Route::post('/register', [RegisteredUserController::class, 'store']);
+
+    // Affiche le formulaire de connexion
+    Route::get('/login', [LoginController::class, 'create'])
+        ->name('login');
+    // Traite la soumission du formulaire de connexion
+    Route::post('/login', [LoginController::class, 'store']);
+});
+
+// Routes accessibles uniquement aux utilisateurs connectés
+Route::middleware('auth')->group(function () {
+    // Déconnecte l'utilisateur
+    Route::post('/logout', [LoginController::class, 'destroy'])
+        ->name('logout');
 });
