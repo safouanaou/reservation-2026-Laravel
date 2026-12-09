@@ -4,12 +4,13 @@ import '../../../css/pages/auth.css';
 
 export default function RegistrationForm() {
     const { data, setData, post, processing, errors, reset } = useForm({
+        login: '',
         firstname: '',
         lastname: '',
         email: '',
+        langue: 'fr',
         password: '',
         password_confirmation: '',
-
     });
 
     const submit = (event) => {
@@ -32,6 +33,26 @@ export default function RegistrationForm() {
                 <form onSubmit={submit} aria-busy={processing}>
                     <fieldset disabled={processing}>
                         <div className="row g-3">
+                            <div className="col-12">
+                                <label className="form-label" htmlFor="login">Login</label>
+                                <input
+                                    className={`form-control${errors.login ? ' is-invalid' : ''}`}
+                                    id="login"
+                                    name="login"
+                                    type="text"
+                                    autoComplete="username"
+                                    value={data.login}
+                                    required
+                                    maxLength={30}
+                                    onChange={(event) => setData('login', event.target.value)}
+                                />
+                                {errors.login && (
+                                    <div className="invalid-feedback" id="login-error" role="alert">
+                                        {errors.login}
+                                    </div>
+                                )}
+                            </div>
+
                             <div className="col-md-6">
                                 <label className="form-label" htmlFor="firstname">First name</label>
                                 <input
@@ -88,6 +109,27 @@ export default function RegistrationForm() {
                                 {errors.email && (
                                     <div className="invalid-feedback" id="email-error" role="alert">
                                         {errors.email}
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="col-12">
+                                <label className="form-label" htmlFor="langue">Language</label>
+                                <select
+                                    className={`form-select${errors.langue ? ' is-invalid' : ''}`}
+                                    id="langue"
+                                    name="langue"
+                                    value={data.langue}
+                                    required
+                                    onChange={(event) => setData('langue', event.target.value)}
+                                >
+                                    <option value="fr">Français (fr)</option>
+                                    <option value="en">English (en)</option>
+                                    <option value="nl">Nederlands (nl)</option>
+                                </select>
+                                {errors.langue && (
+                                    <div className="invalid-feedback" id="langue-error" role="alert">
+                                        {errors.langue}
                                     </div>
                                 )}
                             </div>

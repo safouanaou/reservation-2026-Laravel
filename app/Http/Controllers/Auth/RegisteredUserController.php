@@ -25,9 +25,11 @@ class RegisteredUserController extends Controller
     {
         // Valide les champs envoyés (email unique en base et mot de passe confirmé via password_confirmation)
         $validated = $request->validate([
+            'login' => ['required', 'string', 'max:30', 'unique:users'],
             'firstname' => ['required', 'string', 'max:60'],
             'lastname' => ['required', 'string', 'max:60'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users'],
+            'langue' => ['required', 'string', 'in:fr,en,nl'],
             'password' => ['required', 'confirmed', Password::min(6)->symbols(), 'regex:/[A-Z]/'],
         ]);
 
