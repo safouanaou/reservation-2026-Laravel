@@ -9,21 +9,13 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/artist');
 Route::redirect('/react', '/artist');
 
-// Routes CRUD pour la gestion des artistes (lecture, création, modification, suppression)
+// Routes publiques de lecture des artistes
 Route::get('/artist', [ArtistController::class, 'index'])
     ->name('artist.index');
 
 Route::get('/artist/{id}', [ArtistController::class, 'show'])
     ->name('artist.show');
 
-Route::post('/artist', [ArtistController::class, 'store'])
-    ->name('artist.store');
-
-Route::put('/artist/{id}', [ArtistController::class, 'update'])
-    ->name('artist.update');
-
-Route::delete('/artist/{id}', [ArtistController::class, 'destroy'])
-    ->name('artist.destroy');
 
 // Routes d'authentification accessibles uniquement aux visiteurs non connectés
 Route::middleware('guest')->group(function () {
@@ -45,4 +37,14 @@ Route::middleware('auth')->group(function () {
     // Déconnecte l'utilisateur
     Route::post('/logout', [LoginController::class, 'destroy'])
         ->name('logout');
+
+    // Routes d'écriture pour la gestion des artistes (création, modification, suppression)
+    Route::post('/artist', [ArtistController::class, 'store'])
+        ->name('artist.store');
+
+    Route::put('/artist/{id}', [ArtistController::class, 'update'])
+        ->name('artist.update');
+
+    Route::delete('/artist/{id}', [ArtistController::class, 'destroy'])
+        ->name('artist.destroy');
 });

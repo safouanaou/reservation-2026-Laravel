@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Artist;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -32,6 +33,9 @@ class ArtistController extends Controller
      */
     public function store(Request $request)
     {
+
+        Gate::authorize('create-artist');
+
         $validated = $request->validate([
             'firstname' => ['required', 'string', 'max:60'],
             'lastname' => ['required', 'string', 'max:60']
@@ -66,6 +70,9 @@ class ArtistController extends Controller
      */
     public function update(Request $request, string $id)
     {
+
+        Gate::authorize('update-artist');
+
         $artist = Artist::findOrFail($id);
         $validated = $request->validate([
             'firstname' => ['required', 'string', 'max:60'],
@@ -80,6 +87,9 @@ class ArtistController extends Controller
      */
     public function destroy(string $id)
     {
+
+        Gate::authorize('delete-artist');
+        
         $artist = Artist::findOrFail($id);
         $artist->delete();
         
