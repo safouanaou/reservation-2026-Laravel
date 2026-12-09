@@ -1,0 +1,50 @@
+.auth-section {
+    max-width: 520px;
+}
+
+.auth-section .form-label {
+    font-size: 13px;
+}
+
+.auth-section .form-control {
+    min-height: 38px;
+    border-color: var(--border);
+    border-radius: 2px;
+    font-size: 14px;
+}
+
+.auth-section .form-control:focus {
+    border-color: #ff6b59;
+    box-shadow: 0 0 0 3px #ff6b591a;
+}
+
+.auth-section .form-control.is-invalid {
+    border-color: #b02a37;
+}
+
+.auth-section .form-check-input:checked {
+    background-color: #c44738;
+    border-color: #c44738;
+}
+
+.auth-section .form-check-input:focus {
+    border-color: #ff6b59;
+    box-shadow: 0 0 0 3px #ff6b591a;
+}
+
+.auth-section .btn {
+    min-height: 38px;
+    border-radius: 2px;
+    font-size: 14px;
+}
+
+.auth-switch-link {
+    color: #b33e30;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.auth-switch-link:hover {
+    color: #863024;
+    text-decoration: underline;
+}

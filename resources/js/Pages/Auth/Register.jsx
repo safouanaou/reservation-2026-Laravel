@@ -1,5 +1,6 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import DashboardLayout from '../../Layouts/DashboardLayout';
+import '../../../css/pages/auth.css';
 
 export default function RegistrationForm() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -25,7 +26,7 @@ export default function RegistrationForm() {
         <DashboardLayout>
             <Head title="Register" />
 
-            <section className="mx-auto" style={{ maxWidth: '520px' }} aria-labelledby="register-title">
+            <section className="mx-auto auth-section" aria-labelledby="register-title">
                 <h1 className="h3 mb-3" id="register-title">Create an account</h1>
 
                 <form onSubmit={submit} aria-busy={processing}>
@@ -130,10 +131,13 @@ export default function RegistrationForm() {
                             </div>
                         </div>
 
-                        <div className="d-flex gap-2 mt-4">
-                            <button className="btn btn-primary" type="submit" disabled={processing}>
+                        <div className="d-flex align-items-center justify-content-between gap-2 mt-4">
+                            <button className="btn dashboard-btn-primary" type="submit" disabled={processing}>
                                 {processing ? 'Registering…' : 'Register'}
                             </button>
+                            <Link href="/login" className="auth-switch-link">
+                                Already have an account? Log in
+                            </Link>
                         </div>
                     </fieldset>
                 </form>
