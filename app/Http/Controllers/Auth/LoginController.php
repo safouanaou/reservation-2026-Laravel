@@ -24,20 +24,27 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             // Régénère l'ID de session pour prévenir les attaques par fixation de session
             $request->session()->regenerate();
 
             return redirect()->intended(route('artist.index'));
         }
 
+        // En cas d'échec, renvoie vers le formulaire avec un message d'erreur générique sur l'email sans conserver le mot de passe
         return back()->withErrors([
             'email' => __('auth.failed'),
         ])->onlyInput('email');
     }
 
-    public function destroy(Request $request)
+    // Déconnecte l'utilisateur, invalide la session et régénère le jeton CSRF.
+    public function destroy(Request $request): RedirectResponse
     {
-      
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('artist.index');
     }
 }
