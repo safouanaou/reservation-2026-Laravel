@@ -8,20 +8,19 @@ use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Validation\Rules\Password;
 
 class RegisteredUserController extends Controller
 {
-    
-    //Affiche la page React du formulaire d'inscription (Auth/Register) via Inertia.
-     
+    // Affiche la page React du formulaire d'inscription (Auth/Register) via Inertia.
+
     public function create(): Response
     {
         return Inertia::render('Auth/Register');
     }
 
-    //Valide les données du formulaire, crée le nouvel utilisateur, le connecte et le redirige.
-     
+    // Valide les données du formulaire, crée le nouvel utilisateur, le connecte et le redirige.
+
     public function store(Request $request)
     {
         // Valide les champs envoyés (email unique en base et mot de passe confirmé via password_confirmation)
@@ -29,7 +28,7 @@ class RegisteredUserController extends Controller
             'firstname' => ['required', 'string', 'max:60'],
             'lastname' => ['required', 'string', 'max:60'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'confirmed'],
+            'password' => ['required', 'confirmed', Password::min(6)->symbols(), 'regex:/[A-Z]/'],
         ]);
 
         // Crée l'utilisateur en base de données (le mot de passe est haché automatiquement grâce au cast 'hashed' dans User.php)
