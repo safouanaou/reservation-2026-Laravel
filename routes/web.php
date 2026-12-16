@@ -48,3 +48,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/artist/{id}', [ArtistController::class, 'destroy'])
         ->name('artist.destroy');
 });
+
+Route::get('/forgot-password', [PasswordResetController::class, 'create'])
+    ->name('password.request');
+
+
+Route::post('/forgot-password', [PasswordResetController::class, 'store'])
+    ->name('password.email');
+
+Route::get('/reset-password/{token}', [NewPasswordController::class, 'store'])
+    ->name('password.reset');
+    
+Route::post('/reset-password', [NewPasswordController::class, 'store'])
+    ->name('password.reset');
