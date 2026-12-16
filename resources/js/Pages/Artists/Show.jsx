@@ -9,8 +9,9 @@ export default function Show({ artist }) {
         lastname: artist.lastname,
     });
 
-    const { url } = usePage();
-    const [isEditing, setIsEditing] = useState(() => new URLSearchParams(url.split('?')[1]).get('edit') === '1');
+    const { url, props } = usePage();
+    const isAdmin = props.auth?.user?.role === 'admin';
+    const [isEditing, setIsEditing] = useState(() => isAdmin && new URLSearchParams(url.split('?')[1]).get('edit') === '1');
 
     const submit = (event) => {
         event.preventDefault();
@@ -50,7 +51,7 @@ export default function Show({ artist }) {
 
                 {recentlySuccessful && !isEditing && <div className="alert alert-success" role="status">Artist updated successfully.</div>}
 
-                {isEditing ? (
+                {isAdmin && isEditing ? (
                     <form onSubmit={submit} aria-busy={processing}>
                         <h2>Edit artist</h2>
                         <fieldset disabled={processing}>
@@ -93,10 +94,12 @@ export default function Show({ artist }) {
                     </dl>
                 )}
 
-                <div className="artist-details-actions">
-                    {!isEditing && <button className="btn artist-save" type="button" onClick={() => setIsEditing(true)} disabled={processing}>Edit artist</button>}
-                    <button className="btn artist-delete" type="button" onClick={deleteArtist} disabled={processing}>Delete artist</button>
-                </div>
+                {isAdmin && (
+                    <div className="artist-details-actions">
+                        {!isEditing && <button className="btn artist-save" type="button" onClick={() => setIsEditing(true)} disabled={processing}>Edit artist</button>}
+                        <button className="btn artist-delete" type="button" onClick={deleteArtist} disabled={processing}>Delete artist</button>
+                    </div>
+                )}
             </div>
         </DashboardLayout>
     );
