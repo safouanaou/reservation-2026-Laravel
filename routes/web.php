@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
 // Redirections par defaut vers la page principale des artistes
@@ -30,6 +31,19 @@ Route::middleware('guest')->group(function () {
         ->name('login');
     // Traite la soumission du formulaire de connexion
     Route::post('/login', [LoginController::class, 'store']);
+
+    Route::get('/forgot-password', [PasswordResetController::class, 'create'])
+    ->name('password.request');
+
+
+    Route::post('/forgot-password', [PasswordResetController::class, 'store'])
+        ->name('password.email');
+
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'store'])
+        ->name('password.reset');
+        
+    Route::post('/reset-password', [PasswordResetController::class, 'store'])
+        ->name('password.reset');
 });
 
 // Routes accessibles uniquement aux utilisateurs connectés
@@ -49,15 +63,4 @@ Route::middleware('auth')->group(function () {
         ->name('artist.destroy');
 });
 
-Route::get('/forgot-password', [PasswordResetController::class, 'create'])
-    ->name('password.request');
 
-
-Route::post('/forgot-password', [PasswordResetController::class, 'store'])
-    ->name('password.email');
-
-Route::get('/reset-password/{token}', [NewPasswordController::class, 'store'])
-    ->name('password.reset');
-    
-Route::post('/reset-password', [NewPasswordController::class, 'store'])
-    ->name('password.reset');
