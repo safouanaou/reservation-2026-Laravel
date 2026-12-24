@@ -32,18 +32,17 @@ Route::middleware('guest')->group(function () {
     // Traite la soumission du formulaire de connexion
     Route::post('/login', [LoginController::class, 'store']);
 
+    // Demande de lien de réinitialisation du mot de passe
     Route::get('/forgot-password', [PasswordResetController::class, 'create'])
-    ->name('password.request');
-
-
-    Route::post('/forgot-password', [PasswordResetController::class, 'store'])
+        ->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])
         ->name('password.email');
 
-    Route::get('/reset-password/{token}', [PasswordResetController::class, 'store'])
+    // Formulaire et enregistrement du nouveau mot de passe
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])
         ->name('password.reset');
-        
-    Route::post('/reset-password', [PasswordResetController::class, 'store'])
-        ->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])
+        ->name('password.store');
 });
 
 // Routes accessibles uniquement aux utilisateurs connectés
