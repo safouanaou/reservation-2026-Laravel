@@ -13,7 +13,9 @@ class LoginController extends Controller
 {
     public function create(): Response
     {
-        return Inertia::render('Auth/Login');
+        return Inertia::render('Auth/Login', [
+            'status' => session('status'),
+        ]);
     }
 
     // Valide les identifiants, connecte l'utilisateur et régénère la session.

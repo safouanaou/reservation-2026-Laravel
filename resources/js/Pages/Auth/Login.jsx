@@ -3,7 +3,7 @@ import DashboardLayout from '../../Layouts/DashboardLayout';
 import '../../../css/pages/auth.css';
 
 // Affiche le formulaire de connexion utilisateur (Auth/Login).
-export default function Login() {
+export default function Login({ status }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
         password: '',
@@ -27,6 +27,12 @@ export default function Login() {
 
             <section className="mx-auto auth-section" aria-labelledby="login-title">
                 <h1 className="h3 mb-3" id="login-title">Log in</h1>
+
+                {status && (
+                    <div className="alert alert-success" role="status">
+                        {status}
+                    </div>
+                )}
 
                 <form onSubmit={submit} aria-busy={processing}>
                     <fieldset disabled={processing}>
@@ -70,7 +76,7 @@ export default function Login() {
                                 )}
                             </div>
 
-                            <div className="col-12">
+                            <div className="col-12 d-flex align-items-center justify-content-between gap-2 flex-wrap">
                                 <div className="form-check">
                                     <input
                                         className="form-check-input"
@@ -84,6 +90,10 @@ export default function Login() {
                                         Remember me
                                     </label>
                                 </div>
+
+                                <Link href="/forgot-password" className="auth-switch-link">
+                                    Forgot your password?
+                                </Link>
                             </div>
                         </div>
 
