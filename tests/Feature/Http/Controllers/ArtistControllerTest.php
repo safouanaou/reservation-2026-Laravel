@@ -3,6 +3,7 @@
 namespace Tests\Feature\Http\Controllers;
 
 use App\Models\Artist;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -50,10 +51,11 @@ class ArtistControllerTest extends TestCase
 
     public function test_update_saves_both_names_and_redirects_to_the_artist(): void
     {
+        $admin = User::factory()->admin()->create();
         $artist = Artist::create(['firstname' => 'Elena', 'lastname' => 'Perez']);
         $other = Artist::create(['firstname' => 'Alex', 'lastname' => 'Jones']);
 
-        $response = $this->put(route('artist.update', $artist->id), ['firstname' => 'Maria', 'lastname' => 'Garcia']);
+        $response = $this->actingAs($admin)->put(route('artist.update', $artist->id), ['firstname' => 'Maria', 'lastname' => 'Garcia']);
 
         $response->assertRedirect(route('artist.show', $artist->id));
         $this->assertDatabaseHas('artists', ['id' => $artist->id, 'firstname' => 'Maria', 'lastname' => 'Garcia']);
@@ -62,9 +64,10 @@ class ArtistControllerTest extends TestCase
 
     public function test_update_rejects_missing_names_without_changing_the_artist(): void
     {
+        $admin = User::factory()->admin()->create();
         $artist = Artist::create(['firstname' => 'Elena', 'lastname' => 'Perez']);
 
-        $response = $this->from(route('artist.show', $artist->id))->put(route('artist.update', $artist->id), []);
+        $response = $this->actingAs($admin)->from(route('artist.show', $artist->id))->put(route('artist.update', $artist->id), []);
 
         $response->assertRedirect(route('artist.show', $artist->id))->assertSessionHasErrors(['firstname' => 'The firstname field is required.', 'lastname' => 'The lastname field is required.']);
         $this->assertDatabaseHas('artists', ['id' => $artist->id, 'firstname' => 'Elena', 'lastname' => 'Perez']);
@@ -74,9 +77,10 @@ class ArtistControllerTest extends TestCase
     #[\PHPUnit\Framework\Attributes\TestWith(['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'must not be greater than 60 characters.'])]
     public function test_update_rejects_invalid_names_without_saving(mixed $firstname, mixed $lastname, string $message): void
     {
+        $admin = User::factory()->admin()->create();
         $artist = Artist::create(['firstname' => 'Elena', 'lastname' => 'Perez']);
 
-        $response = $this->put(route('artist.update', $artist->id), ['firstname' => $firstname, 'lastname' => $lastname]);
+        $response = $this->actingAs($admin)->put(route('artist.update', $artist->id), ['firstname' => $firstname, 'lastname' => $lastname]);
 
         $response->assertSessionHasErrors(['firstname' => "The firstname field {$message}", 'lastname' => "The lastname field {$message}"]);
         $this->assertDatabaseHas('artists', ['id' => $artist->id, 'firstname' => 'Elena', 'lastname' => 'Perez']);
@@ -84,7 +88,9 @@ class ArtistControllerTest extends TestCase
 
     public function test_update_returns_not_found_for_a_missing_artist(): void
     {
-        $this->put(route('artist.update', 999), ['firstname' => 'Maria', 'lastname' => 'Garcia'])->assertNotFound();
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->put(route('artist.update', 999), ['firstname' => 'Maria', 'lastname' => 'Garcia'])->assertNotFound();
         $this->assertDatabaseCount('artists', 0);
     }
 }
