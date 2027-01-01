@@ -4,15 +4,15 @@ Dépôt individuel du cours de projet d’intégration à l’ICC Bruxelles. L�
 
 ## État actuel
 
-- Gestion des artistes : liste, fiche, ajout, modification et suppression.
-- Inscription d’un utilisateur et ouverture de sa session après l’inscription.
-- Modèles, migrations et données de démonstration pour la gestion des artistes.
+- Gestion des artistes : liste, recherche, fiche, ajout, modification et suppression.
+- Authentification complète : inscription, connexion (avec *Se souvenir de moi*), déconnexion et réinitialisation du mot de passe.
+- Droits d’accès par rôle : lecture publique des artistes et actions d’écriture (ajout, modification, suppression) réservées aux administrateurs via des *Gates*.
+- Modèles, migrations, factories et données de démonstration pour les artistes et les utilisateurs.
 
 ## Suite du projet
 
-- Compléter la connexion, la déconnexion, la réinitialisation du mot de passe et les droits d’accès par rôle.
-- Modéliser les liens entre artistes, métiers, spectacles, lieux, représentations, tarifs et réservations.
-- Développer le catalogue et le parcours de réservation.
+- Modéliser les entités et relations restantes : métiers, tarifs, localités, lieux, spectacles, représentations, réservations, avis et rôles multiples.
+- Développer le catalogue des spectacles et le parcours de réservation.
 - Mettre en place une API REST authentifiée.
 
 ## Technologies

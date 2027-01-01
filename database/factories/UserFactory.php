@@ -29,7 +29,7 @@ class UserFactory extends Factory
             'firstname' => fake()->firstName(),
             'lastname' => fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
-            'langue' => 'fr',
+            'langue' => fake()->randomElement(['fr', 'nl', 'en']),
             'role' => 'member',
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
